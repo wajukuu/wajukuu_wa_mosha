@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umoja wa Wajukuu wa Mosha</title>
+    <!-- Font Awesome kwa ajili ya icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- MIPANGILIO YA JUMLA ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f6f0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ---------- NAVIGATION BAR ---------- */
+        header {
+            background: linear-gradient(135deg, #1b3a2b, #2e5e3e);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .logo i {
+            color: #e8b84b;
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            color: #f0f0f0;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background-color: #e8b84b;
+            color: #1b3a2b;
+            font-weight: 600;
+        }
+
+        /* Kitufe cha menyu kwa simu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ---------- HERO SECTION (MLIMA KILIMANJARO) ---------- */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 500px;
+            background: url('https://images.unsplash.com/photo-1589553416260-f586c8f1514f?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(27, 58, 43, 0.55), rgba(0, 0, 0, 0.65));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+            max-width: 800px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content h1 span {
+            color: #e8b84b;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #e8b84b;
+            color: #1b3a2b;
+            padding: 14px 34px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* ---------- KUHUSU UMOJA ---------- */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: #1b3a2b;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background-color: #e8b84b;
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #2e5e3e;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #444;
+            text-align: justify;
+        }
+
+        .about-text ul {
+            margin: 20px 0;
+        }
+
+        .about-text ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .about-text ul li i {
+            color: #e8b84b;
+            margin-top: 5px;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ---------- TAMADUNI ZA KICHAGA ---------- */
+        .culture {
+            background-color: #f2ede3;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 18px;
+        }
+
+        .gallery-caption h4 {
+            color: #1b3a2b;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        .gallery-caption p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* ---------- VITU MUHIMU / THAMANI ---------- */
+        .values {
+            background: linear-gradient(135deg, #1b3a2b, #2e5e3e);
+            color: #fff;
+        }
+
+        .values .section-title h2 {
+            color: #fff;
+        }
+
+        .values .section-title p {
+            color: #d8d8d8;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(232, 184, 75, 0.4);
+            border-radius: 15px;
+            padding: 30px 22px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            background: rgba(232, 184, 75, 0.15);
+            transform: translateY(-6px);
+        }
+
+        .value-card i {
+            font-size: 2.5rem;
+            color: #e8b84b;
+            margin-bottom: 15px;
+        }
+
+        .value-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .value-card p {
+            font-size: 0.9rem;
+            color: #dcdcdc;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background-color: #122418;
+            color: #cfcfcf;
+            padding: 40px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-box h4 {
+            color: #e8b84b;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-box p,
+        .footer-box li {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .footer-box ul li a {
+            color: #cfcfcf;
+            transition: color 0.3s;
+        }
+
+        .footer-box ul li a:hover {
+            color: #e8b84b;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #e8b84b;
+            color: #1b3a2b;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+        }
+
+        /* ---------- ANIMATION ---------- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 900px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1b3a2b;
+                flex-direction: column;
+                padding: 10px 0;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+            }
+            .nav-links.active {
+                max-height: 400px;
+            }
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+            .nav-links li a {
+                display: block;
+                border-radius: 0;
+                padding: 14px;
+            }
+            .hero {
+                height: 70vh;
+            }
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION BAR ========== -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fa-solid fa-mountain-sun"></i>
+                    <span>Umoja wa Wajukuu wa Mosha</span>
+                </div>
+                <button class="menu-toggle" id="menuToggle" aria-label="Fungua Menyu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#nyumbani" class="active">Nyumbani</a></li>
+                    <li><a href="#kuhusu">Kuhusu Sisi</a></li>
+                    <li><a href="#tamaduni">Tamaduni</a></li>
+                    <li><a href="#thamani">Vitu Muhimu</a></li>
+                    <li><a href="#mawasiliano">Mawasiliano</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== HERO: MLIMA KILIMANJARO ========== -->
+    <section class="hero" id="nyumbani">
+        <div class="hero-content">
+            <h1>Karibu <span>Umoja wa Wajukuu wa Mosha</span></h1>
+            <p>Tunahifadhi, tunathamini na tunaendeleza urithi wa babu zetu, tukiunganisha vizazi kupitia upendo, heshima na utamaduni wa Kichaga chini ya kivuli cha Mlima Kilimanjaro.</p>
+            <a href="#kuhusu" class="btn">Jifunze Zaidi</a>
+        </div>
+    </section>
+
+    <!-- ========== KUHUSU UMOJA ========== -->
+    <section class="section" id="kuhusu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kuhusu Umoja Wetu</h2>
+                <p>Umoja wa Wajukuu wa Mosha ni jukwaa la kizazi kipya linalolenga kuunganisha wajukuu wote wa familia ya Mosha na kuhifadhi historia, mila na desturi zetu.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Nani Sisi?</h3>
+                    <p><strong>Umoja wa Wajukuu wa Mosha</strong> ni asasi ya kijamii iliyoanzishwa kwa nia ya kuunganisha wajukuu wote wa babu Mosha, ili tuweze kushirikiana katika shughuli za maendeleo, kuhifadhi urithi wa familia, na kusaidiana katika nyakati za furaha na huzuni.</p>
+                    <p>Tunaamini kuwa kwa kuwa na umoja, tunaweza kuendeleza jamii yetu na kuhakikisha kwamba vizazi vijavyo vinapata elimu kuhusu historia na tamaduni zetu za Kichaga.</p>
+                    <h3 style="margin-top: 20px;">Malengo Yetu</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i> Kuunganisha wajukuu wote wa Mosha katika Tanzania na nje ya nchi.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Kuhifadhi na kuendeleza mila, desturi na lugha ya Kichaga.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Kusaidiana katika masuala ya elimu, afya na maendeleo ya kiuchumi.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Kuandaa matukio ya kijamii, michezo na mijadala ya kielimu.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Kuweka kumbukumbu za historia ya familia ya Mosha kwa vizazi vijavyo.</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <!-- Picha ya jamii / wajukuu -->
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop" alt="Wajukuu wa Mosha wakiwa pamoja">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TAMADUNI ZA KICHAGA ========== -->
+    <section class="section culture" id="tamaduni">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tamaduni za Kichaga</h2>
+                <p>Urithi wetu ni utajiri. Tazama baadhi ya picha zinazoonyesha utamaduni na maisha ya Wichaga wa Moshi.</p>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=800&auto=format&fit=crop" alt="Mlima Kilimanjaro na mazingira ya Moshi">
+                    <div class="gallery-caption">
+                        <h4>Mlima Kilimanjaro</h4>
+                        <p>Mlima Kilimanjaro ni alama ya utambulisho wetu na chanzo cha baraka kwa ardhi ya Moshi.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=800&auto=format&fit=crop" alt="Ngoma na dansi za Kichaga">
+                    <div class="gallery-caption">
+                        <h4>Ngoma za Kichaga</h4>
+                        <p>Ngoma ni sehemu muhimu ya sherehe zetu, zikionyesha furaha na umoja wa jamii.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=800&auto=format&fit=crop" alt="Mazao ya shamba la Kichaga">
+                    <div class="gallery-caption">
+                        <h4>Kilimo cha Kichaga</h4>
+                        <p>Wichaga ni wakulima wazuri — tunalima ndizi, kahawa na mazao mbalimbali kwa bidii.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1489493585363-d69421e0edd3?q=80&w=800&auto=format&fit=crop" alt="Mila na desturi za Kichaga">
+                    <div class="gallery-caption">
+                        <h4>Mila na Desturi</h4>
+                        <p>Heshima kwa wazee na upendo kwa familia ni msingi wa maisha ya Mchaga.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== VITU MUHIMU / THAMANI ========== -->
+    <section class="section values" id="thamani">
+        <div class="container">
+            <div class="section-title">
+                <h2>Vitu Muhimu Kwetu</h2>
+                <p>Thamani hizi ndizo zinazoongoza Umoja wa Wajukuu wa Mosha katika kila tunachofanya.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fa-solid fa-handshake"></i>
+                    <h4>Umoja</h4>
+                    <p>Tunashikamana kama familia moja bila kujali umbali au tofauti zetu.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-book-open"></i>
+                    <h4>Elimu</h4>
+                    <p>Tunahimiza elimu kwa vijana wetu ili wawe na maisha bora ya baadaye.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h4>Urithi</h4>
+                    <p>Tunahifadhi na kuendeleza tamaduni, lugha na historia ya Kichaga.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-heart"></i>
+                    <h4>Upendo</h4>
+                    <p>Tunajali na kusaidiana katika nyakati za shida na furaha.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-people-group"></i>
+                    <h4>Ushirikiano</h4>
+                    <p>Tunafanya kazi pamoja na jamii kwa maendeleo endelevu.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-star"></i>
+                    <h4>Heshima</h4>
+                    <p>Tunawaheshimu wazee wetu na kila mtu katika jamii yetu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER / MAWASILIANO ========== -->
+    <footer id="mawasiliano">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-box">
+                    <h4>Umoja wa Wajukuu wa Mosha</h4>
+                    <p>Tunahifadhi urithi, tunaunganisha vizazi, na tunajenga mustakabali mwema kwa familia yetu na jamii yetu.</p>
+                </div>
+                <div class="footer-box">
+                    <h4>Viungo vya Haraka</h4>
+                    <ul>
+                        <li><a href="#nyumbani">Nyumbani</a></li>
+                        <li><a href="#kuhusu">Kuhusu Sisi</a></li>
+                        <li><a href="#tamaduni">Tamaduni</a></li>
+                        <li><a href="#thamani">Vitu Muhimu</a></li>
+                    </ul>
+                </div>
+                <div class="footer-box">
+                    <h4>Mawasiliano</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> Moshi, Kilimanjaro, Tanzania</p>
+                    <p><i class="fa-solid fa-phone"></i> +255 700 000 000</p>
+                    <p><i class="fa-solid fa-envelope"></i> info@wajukuuwaMosha.co.tz</p>
+                </div>
+                <div class="footer-box">
+                    <h4>Tufuate</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Umoja wa Wajukuu wa Mosha. Haki zote zimehifadhiwa. | Imetengenezwa kwa <i class="fa-solid fa-heart" style="color:#e8b84b;"></i> kwa ajili ya familia.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT KWA MENYU ========== -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Kufunga menyu baada ya kubofya kiungo kwenye simu
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Mabadiliko ya active link wakati wa kuskroli
+        const sections = document.querySelectorAll('section, footer');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
